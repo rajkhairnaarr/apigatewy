@@ -1,0 +1,248 @@
+.response-area {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 4px;
+    min-height: 150px;
+    max-height: 300px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    border: 1px solid #e9ecef;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 3px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    border-top-color: #0d6efd;
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 0.5rem;
+}
+
+.card {
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.1)!important;
+}
+
+.table {
+    font-size: 0.875rem;
+    margin-bottom: 0;
+}
+
+.table td {
+    vertical-align: middle;
+    padding: 0.75rem;
+}
+
+pre {
+    margin: 0;
+}
+
+/* Health Status Styles */
+.health-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-radius: 6px;
+    background-color: #f8f9fa;
+    transition: background-color 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.health-indicator::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: currentColor;
+    opacity: 0.1;
+    border-radius: inherit;
+}
+
+.health-indicator:hover {
+    background-color: #e9ecef;
+}
+
+.health-indicator span:first-child {
+    font-weight: 500;
+    color: #495057;
+}
+
+.health-indicator.healthy {
+    color: #198754;
+}
+
+.health-indicator.degraded {
+    color: #ffc107;
+}
+
+.health-indicator.error {
+    color: #dc3545;
+}
+
+/* Pulsating effect for health status */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.health-indicator.active {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Request animation */
+@keyframes requestSent {
+    0% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(-10px); opacity: 0.5; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.request-sent {
+    animation: requestSent 0.5s ease-out;
+}
+
+/* Response highlight animations */
+.response-highlight {
+    animation: highlight 0.5s ease-out;
+}
+
+@keyframes highlight {
+    0% { background-color: #e3f2fd; }
+    100% { background-color: #f8f9fa; }
+}
+
+.badge {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+}
+
+.badge.method-get { background-color: #0d6efd; }
+.badge.method-post { background-color: #198754; }
+.badge.method-put { background-color: #ffc107; color: #000; }
+.badge.method-delete { background-color: #dc3545; }
+
+.btn {
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: -0.5px;
+}
+
+.table-hover tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table-hover tbody tr:hover {
+    transform: translateX(5px);
+    background-color: #f8f9fa;
+    cursor: pointer;
+}
+
+/* Animation for health status changes */
+@keyframes statusChange {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.badge.status-changed {
+    animation: statusChange 0.3s ease;
+}
+
+/* Response time indicator */
+.response-time {
+    display: inline-flex;
+    align-items: center;
+    font-family: monospace;
+}
+
+.response-time::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.response-time.fast::before { background-color: #198754; }
+.response-time.medium::before { background-color: #ffc107; }
+.response-time.slow::before { background-color: #dc3545; }
+
+/* Custom scrollbar for response area */
+.response-area::-webkit-scrollbar {
+    width: 8px;
+}
+
+.response-area::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.response-area::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.response-area::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Add spinning animation for loading states */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+/* Error highlight effect */
+@keyframes errorHighlight {
+    0% { background-color: #f8f9fa; }
+    50% { background-color: #ffe0e0; }
+    100% { background-color: #f8f9fa; }
+}
+
+.error {
+    animation: errorHighlight 1s ease;
+}
+
+/* Code styling */
+code {
+    background: #e9ecef;
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-size: 85%;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
